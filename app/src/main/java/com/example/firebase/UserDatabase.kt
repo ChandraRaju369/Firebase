@@ -1,16 +1,10 @@
-package com.example.firebase
-
-import android.util.Log
-import com.google.firebase.firestore.FirebaseFirestore
-import org.json.JSONObject
-
 class UserDatabase {
 
     private val db = FirebaseFirestore.getInstance()
 
-    fun saveUser(uid: String, data: JSONObject, onDone: () -> Unit) {
+    fun saveUser(uid: String, data: JSONObject, onDone: (Boolean) -> Unit) {
 
-        val userMap = hashMapOf(
+        val userMap = mapOf(
             "age" to data.optString("age"),
             "nickname" to data.optString("nickname"),
             "gender" to data.optString("gender"),
@@ -19,8 +13,10 @@ class UserDatabase {
 
         val pages = listOf("page1", "page2", "page3", "page4", "page5")
         var completed = 0
+        var failed = false
 
         pages.forEach { page ->
+
             db.collection("users")
                 .document(uid)
                 .collection("dataPages")
@@ -28,10 +24,14 @@ class UserDatabase {
                 .set(userMap)
                 .addOnSuccessListener {
                     completed++
-                    if (completed == pages.size) onDone()
+                    if (completed == pages.size && !failed) {
+                        onDone(true)   // success
+                    }
                 }
                 .addOnFailureListener { error ->
+                    failed = true
                     Log.e("Firestore", "Failed at $page", error)
+                    onDone(false)   // failure
                 }
         }
     }

@@ -1,45 +1,36 @@
 {
   "project_info": {
-    "project_number": "133522617815",
-    "project_id": "d-app-f5057",
-    "storage_bucket": "d-app-f5057.firebasestorage.app"
+    "project_number": "651059921202",
+    "project_id": "fir-cc97d",
+    "storage_bucket": "fir-cc97d.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:133522617815:android:e698c7f3d4ee851e9e0792",
+        "mobilesdk_app_id": "1:651059921202:android:c51756f519d970d4a9172b",
         "android_client_info": {
           "package_name": "com.example.firebase"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "651059921202-af05e99degn3vk8nmeno2upvpuoesgj6.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
-          "current_key": "AIzaSyBtyGEnuzHsPRPQ0vFWIWwE_TXAVZVNsxQ"
+          "current_key": "AIzaSyCkVIyTjOmF86NDKOPQoDDyMhYuqAwMQ6w"
         }
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
-        }
-      }
-    },
-    {
-      "client_info": {
-        "mobilesdk_app_id": "1:133522617815:android:cc48faad7619b19a9e0792",
-        "android_client_info": {
-          "package_name": "com.example.mycomposeapp"
-        }
-      },
-      "oauth_client": [],
-      "api_key": [
-        {
-          "current_key": "AIzaSyBtyGEnuzHsPRPQ0vFWIWwE_TXAVZVNsxQ"
-        }
-      ],
-      "services": {
-        "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "651059921202-af05e99degn3vk8nmeno2upvpuoesgj6.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }
