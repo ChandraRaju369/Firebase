@@ -1,17 +1,21 @@
 package com.example.firebase
 
 import android.os.Bundle
-import android.widget.TextView
-import androidx.appcompat.app.AppCompatActivity
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.compose.material3.MaterialTheme
 
-class WelcomeActivity : AppCompatActivity() {
+class WelcomeActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_welcome)
 
         val nickname = intent.getStringExtra("nickname") ?: "User"
 
-        findViewById<TextView>(R.id.welcomeText).text = "Welcome, $nickname 🎉"
+        setContent {
+            MaterialTheme {
+                WelcomeScreen(nickname)
+            }
+        }
     }
 }
